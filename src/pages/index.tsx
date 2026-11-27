@@ -1,10 +1,17 @@
+import Nav from "./Nav";
 import Home from "./Home";
 import Projects from "./Projects";
-import './responsive.module.scss'
+import Certifications from "./Certifications";
+import Footer from "./Footer";
 
 const App = () => <>
-  <Home />
-  <Projects />
+  <Nav />
+  <main>
+    <Home />
+    <Projects />
+    <Certifications />
+  </main>
+  <Footer />
 </>
 
 export default App

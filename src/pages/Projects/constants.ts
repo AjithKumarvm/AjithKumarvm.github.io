@@ -1,76 +1,96 @@
+import tillDoc from '../../assets/tilldoc.png'
 import appIcon from '../../assets/appIcon.png'
-import appStore from '../../assets/app-store.png'
-import playStore from '../../assets/playstore.png'
-import dribble from '../../assets/dribble.png'
-import web from '../../assets/web.png'
-import gitHub from '../../assets/github.png'
+import radioKiller from '../../assets/radiokiller.png'
 import jsIcon from '../../assets/icons8-javascript-240.png'
-import npm from '../../assets/npm.png'
 
-export const projects = [{
-  logo: appIcon,
-  name: 'TrainerBook',
-  desc: 'Gym trainers, music teachers can track payment from their students',
+export interface ProjectLink {
+  name: string,
+  link: string
+}
+
+export interface Project {
+  logo: string,
+  name: string,
+  tag: string,
+  desc: string,
+  roundIcon?: boolean,
+  links: ProjectLink[]
+}
+
+export const projects: Project[] = [{
+  logo: tillDoc,
+  name: 'till.Doc',
+  tag: 'iOS app',
+  desc: 'Snap a photo of any document. AI reads the expiry date and reminds you before it runs out.',
   links: [
     {
-      name: 'Play store',
-      link: 'https://play.google.com/store/apps/details?id=com.vilvan.subtracker.release&hl=en-IN',
-      icon: playStore
+      name: 'Website',
+      link: 'https://tilldoc.app'
     },
     {
-      name: 'App store',
-      link: 'https://apps.apple.com/in/app/trainerbook/id6458190952',
-      icon: appStore
-    },
-    {
-      name: 'Dribbble',
-      link: 'https://dribbble.com/shots/21563121-TrainerBook-app',
-      icon: dribble
+      name: 'App Store',
+      link: 'https://apps.apple.com/us/app/till-doc/id6777977220'
     }
   ]
 },
 {
-  logo: 'https://play-lh.googleusercontent.com/0AVHgGEzvKeHW0FCg7qIvB0TYb9m3L2S1ZmEc67teJr1UMfA8SEg4RCzopacMcdG8VY=w240-h480-rw',
-  roundIcon: true,
-  name: 'RadioKiller',
-  desc: 'Stream free radio from multiple stations, available on Android auto too',
+  logo: appIcon,
+  name: 'TrainerBook',
+  tag: 'iOS · Android',
+  desc: 'Gym trainers and music teachers can track payments from their students.',
   links: [
     {
-      name: 'Play store',
-      link: 'https://play.google.com/store/apps/details?id=com.vilvan.android.radiokiller',
-      icon: playStore
+      name: 'Play Store',
+      link: 'https://play.google.com/store/apps/details?id=com.vilvan.subtracker.release&hl=en-IN'
+    },
+    {
+      name: 'App Store',
+      link: 'https://apps.apple.com/in/app/trainerbook/id6458190952'
+    },
+    {
+      name: 'Dribbble',
+      link: 'https://dribbble.com/shots/21563121-TrainerBook-app'
+    }
+  ]
+},
+{
+  logo: radioKiller,
+  roundIcon: true,
+  name: 'RadioKiller',
+  tag: 'Android · Web',
+  desc: 'Stream free radio from multiple stations. Available on Android Auto too.',
+  links: [
+    {
+      name: 'Play Store',
+      link: 'https://play.google.com/store/apps/details?id=com.vilvan.android.radiokiller'
     },
     {
       name: 'Website',
-      link: 'https://ajithkumarvm.github.io/ReactRadioKiller/',
-      icon: web
+      link: 'https://ajithkumarvm.github.io/ReactRadioKiller/'
     },
     {
       name: 'GitHub',
-      link: 'https://github.com/AjithKumarvm/ReactRadioKiller',
-      icon: gitHub
+      link: 'https://github.com/AjithKumarvm/ReactRadioKiller'
     }
   ]
 },
 {
   logo: jsIcon,
   name: 'Mundu React Carousel',
-  desc: 'NPM package with no dependencies for fast loading websites. 12K+ downloads',
+  tag: 'npm package',
+  desc: 'A carousel with no dependencies, for fast-loading websites. 12K+ downloads.',
   links: [
     {
-      name: 'Node package manager',
-      link: 'https://www.npmjs.com/package/mundu-react-carousel',
-      icon: npm
+      name: 'npm',
+      link: 'https://www.npmjs.com/package/mundu-react-carousel'
     },
     {
       name: 'Website',
-      link: 'https://ajithkumarvm.github.io/mundu-react-carousel/',
-      icon: web
+      link: 'https://ajithkumarvm.github.io/mundu-react-carousel/'
     },
     {
       name: 'GitHub',
-      link: 'https://github.com/AjithKumarvm/mundu-react-carousel',
-      icon: gitHub
+      link: 'https://github.com/AjithKumarvm/mundu-react-carousel'
     }
   ]
 }]

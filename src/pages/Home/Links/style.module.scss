@@ -1,66 +1,47 @@
-@import './../../responsive.module.scss';
-
-
-.links{
+.links {
   display: flex;
-  flex: 1;
-  align-self: flex-start;
-  margin-top: 20px;
-  display: flex;
-  z-index: 10;
-  flex-direction: row;
-  @include small{
-    flex-direction: column;
-    align-self: center;
-  }
-  @include mobile{
-    align-self: center;
-  }
-  .iconHolder{
-    display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+
+  .primary,
+  .link {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    padding: 14px;
-    border-radius: 50%;
-    margin-right: 42px;
-    transition-duration: 500ms;
-    user-select: none;
-    &:hover {
-      transition-duration: 500ms;
-      border: 1px solid #f2f1f1;
-      background-color: #ffffff7e;
-    }
-    @include mobile{
-      margin-right: 12px;
-    }
-    @include small{
-      margin-right: 0px;
-      margin-bottom: 12px;
-    }
-  }
-  .buttonLink{
-    display: flex;
-    padding: 20px;
-    padding-left: 30px;
-    padding-right: 30px;
-    border-radius: 35px;
-    color: #FFF;
-    align-self: center;
-    align-items: center;
-    cursor: pointer;
-    user-select: none;
+    gap: 6px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 14px;
     font-weight: 600;
-    .icon{
-      display: flex;
-      margin-left: 18px;
-    }
-    transition-duration: 500ms;
+    white-space: nowrap;
+    transition: background-color 200ms, border-color 200ms, color 200ms, transform 200ms;
+  }
+
+  .primary {
+    background: #fff;
+    color: #08080c;
     &:hover {
-      transition-duration: 500ms;
-      border: 1px solid #f2f1f1;
-      background-color: #ffffff7e;
+      transform: translateY(-1px);
+      background: var(--accent);
+    }
+  }
+
+  .link {
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    background: rgba(8, 8, 12, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    &:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 13px;
     }
   }
 }

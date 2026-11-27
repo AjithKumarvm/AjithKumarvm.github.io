@@ -1,0 +1,17 @@
+// Credly's iframe is always white, so it sits on its own light tile.
+.badge {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 182px;
+  min-height: 302px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+
+  iframe {
+    display: block;
+    border: 0;
+  }
+}

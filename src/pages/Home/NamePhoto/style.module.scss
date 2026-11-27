@@ -1,133 +1,122 @@
 @import './../../responsive.module.scss';
 
-.namePhotoWrapper {
+.hero {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  z-index: 10;
-  padding: 70px 50px;
-  border-radius: 50px;
-  @include mobile{
-    padding: 20px;
-    margin: 10px;
+  justify-content: space-between;
+  gap: 64px;
+  @include mobile {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 32px;
   }
-  .textDpSection {
+
+  .text {
     display: flex;
-    flex-direction: row;
-    @include mobile{
-      flex-direction: column-reverse;
-    }
-    .textSection{
-      display: flex;
-      flex-direction: column;
-      margin-right: 120px;
-      user-select: none;
-      @include mobile{
-        align-items: center;
-        margin-right: 0px;
-      }
-      
-      .firstName{
-        display: flex;
-        color: rgb(255 255 255 / 84%);
-        font-weight: 800;
-        .first{
-          display: flex;
-          font-size: 64px;
-          line-height: 70px;
-          @include mobile{
-            font-size: 40px;
-            line-height: 36px;
-          }
-        }
-        .rest{
-          display: flex;
-          font-size: 52px;
-          @include mobile{
-            font-size: 30px;
-          }
-        }
-      }
-      .lastName{
-        display: flex;
-        font-weight: 800;
-        color: rgb(255 255 255 / 47%);
-        .first{
-          display: flex;
-          font-size: 128px;
-          line-height: 120px;
-          @include mobile{
-            font-size: 48px;
-            line-height: 45px;
-          }
-        }
-        .rest{
-          display: flex;
-          font-size: 96px;
-          @include mobile{
-            font-size: 36px;
-          }
-        }
-      }
-      .role{
-        display: flex;
-        margin-top: 18px;
-        margin-bottom: 18px;
-        align-items: center;
-        .iconHolder{
-          display: flex;
-          width: 40px;
-          height: 40px;
-          border-radius: 50%;
-          align-items: center;
-          justify-content: center;
-          border-top: 1px solid #ddd;
-          .icon{
-            display: flex;
-          }
-        }
-        .text{
-          display: flex;
-          color: #ed6262;
-          font-size: 14px;
-          font-weight: 600;
-          margin-left: 12px;
-        }
-      }
-      .pitch{
-        max-width: 500px;
-        padding-left: 22px;
-        color: #d5d5d5;
-        border-left: 8px solid #c0bebe;
-        .highlight{
-          color: #ce2828c5;
-          font-weight: 800;
-        }
-      }
-    }
-    .dpWrapper{
-      width: 259px;
-      height: 259px;
-      display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .role {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+
+    .dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      border-top: 1px solid #ddd;
-      @include mobile{
-        width: 100%;
-        flex: 1;
-        border-top: 1px solid transparent;
-        margin-bottom: 20px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(63, 208, 221, 0.18);
+    }
+  }
+
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.25em;
+    margin-top: 18px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(52px, 9vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: #fff;
+
+    .last {
+      background: linear-gradient(100deg, var(--accent) 0%, #8f8cf0 50%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      // keeps the gradient from clipping the italic-ish overhang of the last glyph
+      padding-right: 0.04em;
+    }
+  }
+
+  .where {
+    margin-top: 22px;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    @include mobile {
+      font-size: 16px;
+    }
+
+    .sep {
+      color: var(--muted);
+      margin: 0 4px;
+      @media (max-width: 560px) {
+        display: none;
       }
-      .dpImage{
-        display: flex;
-        .img{
-          height: 210px;
-          @include mobile{
-            height: 120px;
-          }
-        }
+    }
+
+    .prev {
+      @media (max-width: 560px) {
+        display: block;
+        color: var(--muted);
+      }
+    }
+  }
+
+  .pitch {
+    margin-top: 14px;
+    max-width: 58ch;
+    font-size: 16px;
+    color: var(--muted);
+    @include mobile {
+      font-size: 15px;
+    }
+  }
+
+  .photo {
+    flex: none;
+
+    .ring {
+      padding: 4px;
+      border-radius: 50%;
+      background: conic-gradient(from 210deg, var(--accent), var(--accent-2), var(--accent));
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .img {
+      display: block;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 6px solid #08080c;
+      background: #1a1a22;
+      object-fit: cover;
+      @include mobile {
+        width: 112px;
+        height: 112px;
+        border-width: 4px;
       }
     }
   }

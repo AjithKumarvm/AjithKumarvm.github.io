@@ -1,21 +1,22 @@
 import styles from './style.module.scss'
-import linkedIn from './../../../assets/linkedin.png'
-import email from './../../../assets/email.png'
+
+export const contactLinks = [
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ajithkumarvm/' },
+  { name: 'GitHub', href: 'https://github.com/AjithKumarvm' },
+  { name: 'Email', href: 'mailto:ajithkumarvm@gmail.com' },
+]
 
 const Links = () => <div className={styles.links}>
-  <a href="https://www.linkedin.com/in/ajithkumarvm/" className={styles.iconHolder + ' glass'} target='_blank' title="https://www.linkedin.com/in/ajithkumarvm/">
-    <img src={linkedIn} height={18} />
-  </a>
-  <a href="https://github.com/AjithKumarvm" className={styles.iconHolder + ' glass'} target='_blank' title='https://github.com/AjithKumarvm'>
-    <img src='https://www.svgrepo.com/show/475654/github-color.svg' height={18} />
-  </a>
-  <a href="mailto:ajithkumarvm@gmail.com" className={styles.iconHolder + ' glass'} target='_blank' title='ajithkumarvm@gmail.com'>
-    <img src={email} height={18} />
-  </a>
-  {/* <div className={styles.buttonLink + ' glass'}>
-    PROJECTS
-    <img className={styles.icon} src={arrow} height={9} />
-  </div> */}
+  <a href="#projects" className={styles.primary}>View projects</a>
+  {contactLinks.map(({ name, href }) => <a
+    key={name}
+    href={href}
+    className={styles.link}
+    target={href.startsWith('mailto:') ? undefined : '_blank'}
+    rel="noreferrer"
+  >
+    {name} <span className={styles.arrow} aria-hidden="true">↗</span>
+  </a>)}
 </div>
 
 export default Links

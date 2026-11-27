@@ -1,39 +1,30 @@
 import styles from './style.module.scss'
-import safety from './../../../assets/construction.png'
 import ajithdp from './../../../assets/ajith-dp.png'
 import Links from '../Links'
 
-
-const NamePhoto = () => <div className={styles.namePhotoWrapper + ' glass'}>
-  <div className={styles.textDpSection}>
-    <div className={styles.textSection}>
-      <div className={styles.firstName}>
-        <span className={styles.first}>A</span>
-        <span className={styles.rest}>JITH</span>
-      </div>
-      <div className={styles.lastName}>
-        <span className={styles.first}>K</span>
-        <span className={styles.rest}>UMAR</span>
-      </div>
-      <div className={styles.role}>
-        <div className={styles.iconHolder + ' glass-invert'}>
-          <img className={styles.icon} src={safety} height={23} />
-        </div>
-        <div className={styles.text}>
-          FRONTEND LEAD/ARCHITECT
-        </div>
-      </div>
-      <p className={styles.pitch}>
-        An adept frontend-focused developer with extensive experience thriving in the dynamic realm of startups. I've excelled by collaborating closely with co-founders, deeply comprehending their vision, and cohesively crafting fast-paced, dynamic products.
-      </p>
+const NamePhoto = () => <div className={styles.hero}>
+  <div className={styles.text}>
+    <div className={styles.role}>
+      <span className={styles.dot} />
+      Frontend Lead / Architect
     </div>
-    <div className={styles.dpWrapper + ' glass-invert'}>
-      <div className={styles.dpImage}>
-        <img src={ajithdp} className={styles.img} />
-      </div>
+    <h1 className={styles.name}>
+      <span>Ajith</span>
+      <span className={styles.last}>Kumar</span>
+    </h1>
+    <p className={styles.where}>
+      Frontend Architect at ZOKO (YC) <span className={styles.sep}>·</span> <span className={styles.prev}>previously NestAway and GoodBox</span>
+    </p>
+    <p className={styles.pitch}>
+      An adept frontend-focused developer with extensive experience thriving in the dynamic realm of startups. I've excelled by collaborating closely with co-founders, deeply comprehending their vision, and cohesively crafting fast-paced, dynamic products.
+    </p>
+    <Links />
+  </div>
+  <div className={styles.photo}>
+    <div className={styles.ring}>
+      <img src={ajithdp} className={styles.img} alt="Ajith Kumar" width={210} height={210} />
     </div>
   </div>
-  <Links />
-</div >
+</div>
 
 export default NamePhoto

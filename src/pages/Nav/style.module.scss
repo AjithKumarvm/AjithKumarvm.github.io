@@ -1,0 +1,70 @@
+@import './../responsive.module.scss';
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(8, 8, 12, 0.6);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--line);
+
+  .inner {
+    max-width: calc(var(--page-width) + 48px);
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+
+    a {
+      transition: color 200ms;
+      &:hover {
+        color: var(--text);
+      }
+    }
+
+    .cta {
+      color: var(--text);
+      padding: 7px 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      transition: background-color 200ms, color 200ms;
+      &:hover {
+        background: var(--text);
+        color: #08080c;
+      }
+    }
+
+    @include mobile {
+      gap: 18px;
+    }
+    @media (max-width: 480px) {
+      gap: 14px;
+      font-size: 13px;
+      a:not(.cta) {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,15 +1,16 @@
-
 import NamePhoto from './NamePhoto'
 import styles from './style.module.scss'
-import HyperSpped from './HyperSpeed'
-
+import HyperSpeed from './HyperSpeed'
 
 const Home = () => {
-  return <div className={styles.wrapper}>
-    <NamePhoto />
-    {/* <VideoBg src="/hero.mp4" /> */}
-    <HyperSpped />
-  </div>
+  return <section className={styles.wrapper} id="top">
+    <div className={styles.scene} aria-hidden="true">
+      <HyperSpeed />
+    </div>
+    <div className={styles.content}>
+      <NamePhoto />
+    </div>
+  </section>
 }
 
 export default Home

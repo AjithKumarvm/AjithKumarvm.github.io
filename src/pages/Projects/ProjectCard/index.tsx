@@ -1,31 +1,30 @@
 import classNames from 'classnames'
+import { Project } from '../constants'
 import styles from './style.module.scss'
-interface Link {
-  name: string,
-  link: string,
-  icon: string
-}
+
 export const ProjectCard = ({
   name,
   logo,
+  tag,
   desc,
   links,
   roundIcon
-}: {
-  name: string,
-  logo: string,
-  desc: string,
-  links: Link[],
-  roundIcon?: boolean
-}) => <div className={styles.card}>
-    <div className={classNames(styles.logo, {
-      [styles.roundIcon]: roundIcon
-    })}>
-      <img src={logo} height={100} width={100} />
+}: Project) => <article className={styles.card}>
+    <div className={styles.top}>
+      <img
+        className={classNames(styles.logo, { [styles.roundIcon]: roundIcon })}
+        src={logo}
+        alt=""
+        height={56}
+        width={56}
+      />
+      <span className={styles.tag}>{tag}</span>
     </div>
-    <div className={styles.name}>{name}</div>
-    <div className={styles.desc}>{desc}</div>
+    <h3 className={styles.name}>{name}</h3>
+    <p className={styles.desc}>{desc}</p>
     <div className={styles.links}>
-      {links.map(({ name, link, icon }) => <a href={link} target='_blank' key={link} title={name}><img src={icon} height={32} /></a>)}
+      {links.map(({ name, link }) => <a href={link} target='_blank' rel="noreferrer" key={link}>
+        {name} <span aria-hidden="true">↗</span>
+      </a>)}
     </div>
-  </div>
+  </article>
